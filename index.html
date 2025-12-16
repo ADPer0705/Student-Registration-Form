@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Confetti for success animation -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Student Registration</h1>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+            <p>Fill out the form carefully for registration</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-track"></div>
+            <div class="step-indicator active" data-step="1">1</div>
+            <div class="step-indicator" data-step="2">2</div>
+            <div class="step-indicator" data-step="3">3</div>
+            <div class="step-indicator" data-step="4">4</div>
+        </div>
+
+        <div id="successMessage" class="success-message hidden">
+            <div class="success-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <h2>Registration Successful!</h2>
+                <p>The student has been registered in the system.</p>
+                <div class="success-actions">
+                    <button id="editResponseBtn" class="btn btn-secondary">Edit Response</button>
+                    <button id="newRegistrationBtn" class="btn btn-primary">Register Another</button>
+                </div>
+            </div>
+        </div>
+
+        <form id="registrationForm" novalidate>
+            <!-- Step 1: Personal Details -->
+            <div class="form-step active" data-step="1">
+                <h3>Personal Details</h3>
+                
+                <!-- Profile Picture Upload -->
+                <div class="profile-upload-container">
+                    <div class="profile-preview" id="profilePreview">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <button type="button" class="btn-upload" onclick="document.getElementById('profilePic').click()">Upload Photo</button>
+                    <input type="file" id="profilePic" name="profilePic" accept="image/*" hidden>
+                    <small class="error-msg" id="profileError"></small>
+                </div>
+
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="e.g. John Doe">
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob">
+                        <small class="error-msg"></small>
+                    </div>
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="male"> Male
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="female"> Female
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="other"> Other
+                            </label>
+                        </div>
+                        <small class="error-msg" id="genderError"></small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Contact Information -->
+            <div class="form-step" data-step="2">
+                <h3>Contact Information</h3>
+                
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="student@university.edu">
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890">
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="input-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="2" placeholder="Current residential address"></textarea>
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">Previous</button>
+                    <button type="button" class="btn btn-primary next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Academic & Interests -->
+            <div class="form-step" data-step="3">
+                <h3>Academic & Interests</h3>
+                
+                <div class="input-group">
+                    <label for="course">Course Selection</label>
+                    <select id="course" name="course">
+                        <option value="">Select a course</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="eng">Engineering</option>
+                        <option value="bus">Business Administration</option>
+                        <option value="arts">Arts & Humanities</option>
+                    </select>
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="input-group">
+                    <label>Hobbies (Select at least one)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="hobbies" value="reading"> Reading
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="hobbies" value="sports"> Sports
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="hobbies" value="coding"> Coding
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="hobbies" value="music"> Music
+                        </label>
+                    </div>
+                    <small class="error-msg" id="hobbiesError"></small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">Previous</button>
+                    <button type="button" class="btn btn-primary next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Review Details -->
+            <div class="form-step" data-step="4">
+                <h3>Review Details</h3>
+                <p class="step-description">Please review the information before submitting.</p>
+                
+                <div class="review-section">
+                    <h4>Personal Details</h4>
+                    <div class="review-grid" id="reviewPersonal">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h4>Contact Information</h4>
+                    <div class="review-grid" id="reviewContact">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h4>Academic & Interests</h4>
+                    <div class="review-grid" id="reviewAcademic">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">Previous</button>
+                    <button type="submit" class="btn btn-primary">Confirm & Submit</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
